@@ -19,26 +19,25 @@
   <meta property="og:image:height" content="630">
 
   <style>
-    /* =====================================
-       1. DESIGN TOKENS & RESET
-    ===================================== */
+    /* =========================================
+       1. DESIGN SYSTEM
+    ========================================= */
 
     :root {
       color-scheme: dark;
 
-      --page-background: #000;
-      --cta-background: rgba(0, 17, 61, 0.85);
-      --cta-text: #fff;
+      --color-background: #000;
+      --color-cta-background: rgba(0, 17, 61, 0.85);
+      --color-cta-hover: rgba(0, 30, 95, 0.95);
+      --color-text: #fff;
 
-      --logo-top-offset: 10px;
-      --logo-left-offset: 10px;
+      --logo-offset: 10px;
+      --logo-top-size: 150px;
+      --logo-bottom-size: 120px;
 
-      --logo-top-width: 150px;
-      --logo-bottom-width: 120px;
-
-      --layer-video: 0;
-      --layer-logo: 20;
-      --layer-cta: 30;
+      --z-video: 0;
+      --z-logo: 10;
+      --z-overlay: 20;
     }
 
     *,
@@ -54,7 +53,7 @@
       margin: 0;
       padding: 0;
       overflow: hidden;
-      background: var(--page-background);
+      background: var(--color-background);
     }
 
     body {
@@ -63,9 +62,9 @@
     }
 
 
-    /* =====================================
-       2. MAIN VIDEO CONTAINER
-    ===================================== */
+    /* =========================================
+       2. VIDEO LAYOUT
+    ========================================= */
 
     .video-container {
       position: relative;
@@ -76,30 +75,30 @@
       height: 100dvh;
 
       overflow: hidden;
-      background: var(--page-background);
+      background: var(--color-background);
     }
 
-    .video-container video {
+    .main-video {
       position: absolute;
       inset: 0;
-      z-index: var(--layer-video);
+      z-index: var(--z-video);
 
       display: block;
       width: 100%;
       height: 100%;
 
       object-fit: cover;
-      background: var(--page-background);
+      background: var(--color-background);
     }
 
 
-    /* =====================================
+    /* =========================================
        3. LOGOS
-    ===================================== */
+    ========================================= */
 
     .logo {
       position: absolute;
-      z-index: var(--layer-logo);
+      z-index: var(--z-logo);
 
       display: block;
       height: auto;
@@ -107,33 +106,33 @@
     }
 
     .top-logo-right {
-      top: var(--logo-top-offset);
-      right: var(--logo-left-offset);
-      max-width: var(--logo-top-width);
+      top: var(--logo-offset);
+      right: var(--logo-offset);
+      max-width: var(--logo-top-size);
     }
 
     .top-logo-left {
-      top: var(--logo-top-offset);
-      left: var(--logo-left-offset);
-      max-width: var(--logo-top-width);
+      top: var(--logo-offset);
+      left: var(--logo-offset);
+      max-width: var(--logo-top-size);
     }
 
     .bottom-logo-left {
-      bottom: var(--logo-top-offset);
-      left: var(--logo-left-offset);
-      max-width: var(--logo-bottom-width);
+      bottom: var(--logo-offset);
+      left: var(--logo-offset);
+      max-width: var(--logo-bottom-size);
     }
 
 
-    /* =====================================
+    /* =========================================
        4. CTA
-    ===================================== */
+    ========================================= */
 
     .overlay {
       position: absolute;
       top: 50%;
       left: 50%;
-      z-index: var(--layer-cta);
+      z-index: var(--z-overlay);
 
       transform: translate(-50%, -50%);
     }
@@ -146,11 +145,11 @@
 
       padding: 10px 18px;
 
-      border: none;
+      border: 0;
       border-radius: 8px;
 
-      background: var(--cta-background);
-      color: var(--cta-text);
+      background: var(--color-cta-background);
+      color: var(--color-text);
 
       font-family: inherit;
       font-size: 16px;
@@ -178,7 +177,7 @@
     }
 
     .cta:hover {
-      background: rgba(0, 30, 95, 0.95);
+      background: var(--color-cta-hover);
     }
 
     .cta:active {
@@ -186,20 +185,20 @@
     }
 
     .cta:focus-visible {
-      outline: 2px solid #fff;
+      outline: 2px solid var(--color-text);
       outline-offset: 4px;
     }
 
 
-    /* =====================================
+    /* =========================================
        5. BOT THUMBNAIL
-    ===================================== */
+    ========================================= */
 
     #thumbnail {
       display: none;
       width: 100%;
       min-height: 100vh;
-      background: var(--page-background);
+      background: var(--color-background);
     }
 
     #thumbnail img {
@@ -209,9 +208,9 @@
     }
 
 
-    /* =====================================
+    /* =========================================
        6. RESPONSIVE
-    ===================================== */
+    ========================================= */
 
     @media (max-width: 768px) {
       .overlay {
@@ -240,9 +239,9 @@
 
 <body>
 
-  <!-- =====================================
+  <!-- =========================================
        BOT PREVIEW
-  ====================================== -->
+  ========================================= -->
 
   <div id="thumbnail">
     <img
@@ -252,14 +251,19 @@
   </div>
 
 
-  <!-- =====================================
+  <!-- =========================================
        MAIN CONTENT
-  ====================================== -->
+  ========================================= -->
 
-  <main id="real-content" class="video-container" style="display: none;">
+  <main
+    id="real-content"
+    class="video-container"
+    style="display: none;"
+  >
 
     <video
       id="main-video"
+      class="main-video"
       autoplay
       muted
       loop
@@ -306,14 +310,18 @@
   </main>
 
 
+  <!-- =========================================
+       APPLICATION
+  ========================================= -->
+
   <script>
   (() => {
     "use strict";
 
 
-    /* =====================================
+    /* =========================================
        1. CONFIGURATION
-    ===================================== */
+    ========================================= */
 
     const CONFIG = Object.freeze({
 
@@ -332,77 +340,121 @@
       navigation: Object.freeze({
         normalFirstDelay: 80,
         normalSecondDelay: 300,
+
         iosChromeFirstDelay: 250,
         iosChromeSecondDelay: 800,
+
         finalDelay: 1800,
         pageHideDelay: 120
       }),
 
-      cleanupDelay: 5000
+      affiliateAnchorCleanupDelay: 5000
 
     });
 
 
-    /* =====================================
+    /* =========================================
        2. DOM REFERENCES
-    ===================================== */
+    ========================================= */
 
-    const DOM = {
+    const DOM = Object.freeze({
+
       thumbnail: document.getElementById("thumbnail"),
+
       content: document.getElementById("real-content"),
+
       video: document.getElementById("main-video"),
+
       cta: document.getElementById("ctaBtn")
-    };
+
+    });
 
 
-    /* =====================================
-       3. APPLICATION STATE
-    ===================================== */
+    /* =========================================
+       3. APPLICATION STATE MACHINE
+    ========================================= */
 
     const STATE = Object.freeze({
+
       INITIAL: "initial",
+
       BOT: "bot",
+
       READY: "ready",
-      REDIRECTING: "redirecting"
+
+      NAVIGATING: "navigating"
+
     });
 
     let currentState = STATE.INITIAL;
 
 
-    function setState(nextState) {
+    function transitionTo(nextState) {
+
+      const allowedTransitions = {
+
+        [STATE.INITIAL]: [
+          STATE.BOT,
+          STATE.READY,
+          STATE.NAVIGATING
+        ],
+
+        [STATE.READY]: [
+          STATE.NAVIGATING
+        ],
+
+        [STATE.BOT]: [],
+
+        [STATE.NAVIGATING]: []
+
+      };
+
+      if (
+        !allowedTransitions[currentState].includes(nextState)
+      ) {
+        return false;
+      }
+
       currentState = nextState;
+
+      return true;
     }
 
-    function isRedirecting() {
-      return currentState === STATE.REDIRECTING;
+
+    function isNavigating() {
+      return currentState === STATE.NAVIGATING;
     }
 
 
-    /* =====================================
+    /* =========================================
        4. DEVICE DETECTION
-    ===================================== */
+    ========================================= */
 
     function isIOS() {
       return /iPad|iPhone|iPod/i.test(navigator.userAgent);
     }
 
+
     function isAndroid() {
       return /Android/i.test(navigator.userAgent);
     }
+
 
     function isIOSChrome() {
       return /CriOS/i.test(navigator.userAgent) && isIOS();
     }
 
 
-    /* =====================================
+    /* =========================================
        5. BOT DETECTION
-    ===================================== */
+    ========================================= */
 
     function isBot() {
+
       const ua = (navigator.userAgent || "").toLowerCase();
 
       const keywords = [
+
         "facebookexternalhit",
         "facebot",
         "twitterbot",
@@ -413,38 +465,52 @@
         "spider",
         "preview",
         "embedly"
+
       ];
 
       return (
         keywords.some(keyword => ua.includes(keyword)) ||
-        navigator.webdriver
+        navigator.webdriver === true
       );
     }
 
 
-    /* =====================================
-       6. VIDEO DECODER
-    ===================================== */
+    /* =========================================
+       6. ENCODING / DECODING UTILITIES
+    ========================================= */
 
-    function xorDecode(str, key) {
-      let result = "";
+    function xorDecode(input, key) {
 
-      for (let i = 0; i < str.length; i++) {
-        result += String.fromCharCode(
-          str.charCodeAt(i) ^ key.charCodeAt(i % key.length)
-        );
+      if (!key || key.length === 0) {
+        throw new Error("Invalid XOR key");
       }
 
-      return result;
+      let output = "";
+
+      for (let i = 0; i < input.length; i++) {
+
+        output += String.fromCharCode(
+
+          input.charCodeAt(i) ^
+          key.charCodeAt(i % key.length)
+
+        );
+
+      }
+
+      return output;
     }
 
 
-    function reverseString(str) {
-      return str.split("").reverse().join("");
+    function reverseString(input) {
+
+      return input.split("").reverse().join("");
+
     }
 
 
     function decodeVideoURL() {
+
       const raw = atob(CONFIG.encodedVideo);
 
       const decoded = xorDecode(
@@ -456,70 +522,126 @@
     }
 
 
+    function decodeDestination() {
+
+      const decoded = atob(CONFIG.encodedDestination);
+
+      const destination = new URL(decoded);
+
+      // Chỉ chấp nhận HTTPS.
+      if (destination.protocol !== "https:") {
+        throw new Error("Invalid destination protocol");
+      }
+
+      return destination.href;
+    }
+
+
+    /* =========================================
+       7. VIDEO CONTROLLER
+    ========================================= */
+
     function initializeVideo() {
+
       try {
+
         const videoURL = decodeVideoURL();
 
         DOM.thumbnail.style.display = "none";
+
         DOM.content.style.display = "block";
 
         DOM.video.src = videoURL;
 
-        const playResult = DOM.video.play();
+        const playPromise = DOM.video.play();
 
         if (
-          playResult &&
-          typeof playResult.catch === "function"
+          playPromise &&
+          typeof playPromise.catch === "function"
         ) {
-          playResult.catch(() => {
-            // Giữ nguyên giao diện nếu autoplay bị trình duyệt chặn.
+
+          playPromise.catch(() => {
+
+            // Autoplay có thể bị trình duyệt chặn.
+            // Không làm gián đoạn các chức năng khác.
+
           });
+
         }
 
         return true;
 
       } catch (error) {
-        console.error("Video initialization failed:", error);
+
+        console.error(
+          "Video initialization failed:",
+          error
+        );
 
         DOM.thumbnail.style.display = "block";
+
         DOM.content.style.display = "none";
 
         return false;
+
       }
+
     }
 
 
-    /* =====================================
-       7. DESTINATION DECODER
-    ===================================== */
+    /* =========================================
+       8. BOT VIEW CONTROLLER
+    ========================================= */
 
-    function decodeDestination() {
-      return atob(CONFIG.encodedDestination);
+    function initializeBotView() {
+
+      transitionTo(STATE.BOT);
+
+      DOM.thumbnail.style.display = "block";
+
+      DOM.content.style.display = "none";
+
     }
 
 
-    /* =====================================
-       8. NAVIGATION CONTROLLER
-    ===================================== */
+    /* =========================================
+       9. NAVIGATION CONTROLLER
+    ========================================= */
 
     function navigate18Resilient(url) {
 
-      // Chặn nhiều lần điều hướng đồng thời.
-      if (isRedirecting()) return;
+      // Chống gọi điều hướng nhiều lần.
+      if (isNavigating()) {
+        return false;
+      }
 
-      setState(STATE.REDIRECTING);
+      if (!transitionTo(STATE.NAVIGATING)) {
+        return false;
+      }
 
-      let done = false;
+
+      let completed = false;
 
       const timers = new Set();
 
-      const optsOnce = { once: true };
+      // Một controller quản lý toàn bộ listener của lần điều hướng.
+      const eventController = new AbortController();
 
+      const signal = eventController.signal;
+
+
+      /* -------------------------------------
+         Timer manager
+      ------------------------------------- */
 
       function schedule(callback, delay) {
+
         const timer = window.setTimeout(() => {
+
           timers.delete(timer);
+
           callback();
+
         }, delay);
 
         timers.add(timer);
@@ -529,281 +651,401 @@
 
 
       function clearTimers() {
-        timers.forEach(timer => {
+
+        for (const timer of timers) {
+
           window.clearTimeout(timer);
-        });
+
+        }
 
         timers.clear();
+
       }
 
+
+      /* -------------------------------------
+         Cleanup
+      ------------------------------------- */
 
       function cleanup() {
+
         clearTimers();
 
-        window.removeEventListener(
-          "pagehide",
-          onPageHide,
-          optsOnce
-        );
+        eventController.abort();
 
-        window.removeEventListener(
-          "focus",
-          onFocus,
-          optsOnce
-        );
-
-        window.removeEventListener(
-          "pageshow",
-          onPageShow,
-          optsOnce
-        );
-
-        document.removeEventListener(
-          "visibilitychange",
-          onVisibleChange
-        );
       }
 
 
-      function go() {
-        if (done) return;
+      /* -------------------------------------
+         Single navigation entry point
+      ------------------------------------- */
 
-        done = true;
+      function go() {
+
+        if (completed) {
+          return;
+        }
+
+        completed = true;
 
         cleanup();
 
         try {
+
           window.location.replace(url);
+
         } catch (error) {
+
           window.location.href = url;
+
         }
+
       }
 
 
-      // Giữ nguyên cơ chế sự kiện của phiên bản gốc.
+      /* -------------------------------------
+         Navigation events
+      ------------------------------------- */
 
       function onPageHide() {
-        schedule(go, CONFIG.navigation.pageHideDelay);
+
+        schedule(
+          go,
+          CONFIG.navigation.pageHideDelay
+        );
+
       }
+
 
       function onFocus() {
+
         go();
+
       }
 
-      function onPageShow() {
-        go();
+
+      function onPageShow(event) {
+
+        /*
+         * pageshow cũng xảy ra trong lần tải trang đầu tiên.
+         * Chỉ xử lý khi trang được khôi phục từ BFCache.
+         */
+        if (event.persisted) {
+          go();
+        }
+
       }
 
-      function onVisibleChange() {
+
+      function onVisibilityChange() {
+
         if (document.visibilityState === "visible") {
           go();
         }
+
       }
 
 
-      // Giữ nguyên các mốc thời gian theo thiết bị.
+      /* -------------------------------------
+         Device-specific timing
+      ------------------------------------- */
 
       const firstDelay = isIOSChrome()
+
         ? CONFIG.navigation.iosChromeFirstDelay
+
         : CONFIG.navigation.normalFirstDelay;
 
+
       const secondDelay = isIOSChrome()
+
         ? CONFIG.navigation.iosChromeSecondDelay
+
         : CONFIG.navigation.normalSecondDelay;
 
 
-      schedule(go, firstDelay);
-      schedule(go, secondDelay);
-      schedule(go, CONFIG.navigation.finalDelay);
+      /* -------------------------------------
+         Register timers
+      ------------------------------------- */
 
+      schedule(go, firstDelay);
+
+      schedule(go, secondDelay);
+
+      schedule(
+        go,
+        CONFIG.navigation.finalDelay
+      );
+
+
+      /* -------------------------------------
+         Register events with AbortSignal
+      ------------------------------------- */
 
       window.addEventListener(
         "pagehide",
         onPageHide,
-        optsOnce
+        {
+          once: true,
+          signal
+        }
       );
+
 
       window.addEventListener(
         "focus",
         onFocus,
-        optsOnce
+        {
+          once: true,
+          signal
+        }
       );
+
 
       window.addEventListener(
         "pageshow",
         onPageShow,
-        optsOnce
+        {
+          signal
+        }
       );
+
 
       document.addEventListener(
         "visibilitychange",
-        onVisibleChange
+        onVisibilityChange,
+        {
+          signal
+        }
       );
+
+
+      return true;
+
     }
 
 
-    /* =====================================
-       9. AFFILIATE POPUP CONTROLLER
-    ===================================== */
+    /* =========================================
+       10. AFFILIATE POPUP CONTROLLER
+    ========================================= */
 
     function openAffiliatePopup() {
+
       let popup = null;
 
       try {
+
         popup = window.open(
           CONFIG.affiliateURL,
           "_blank"
         );
 
       } catch (error) {
-        console.warn("Affiliate popup error:", error);
+
+        console.warn(
+          "Affiliate popup error:",
+          error
+        );
+
       }
+
 
       if (popup && !popup.closed) {
 
         try {
+
+          // Ngăn tab mới truy cập window.opener.
           popup.opener = null;
+
         } catch (error) {
-          // Không ảnh hưởng đến việc mở affiliate.
+
+          // Không ảnh hưởng đến luồng chính.
+
         }
 
         return true;
+
       }
 
       return false;
+
     }
 
 
-    /* =====================================
-       10. INITIAL POPUP
-    ===================================== */
+    /* =========================================
+       11. INITIAL AFFILIATE FLOW
+    ========================================= */
 
     function tryInitialAffiliatePopup() {
 
       const popupOpened = openAffiliatePopup();
 
-      if (popupOpened) {
+      if (!popupOpened) {
 
-        try {
-          const destination = decodeDestination();
+        return false;
 
-          navigate18Resilient(destination);
-
-        } catch (error) {
-          console.error("Destination decoding failed:", error);
-        }
-
-        return true;
       }
 
-      return false;
+
+      try {
+
+        const destination = decodeDestination();
+
+        navigate18Resilient(destination);
+
+      } catch (error) {
+
+        console.error(
+          "Initial destination error:",
+          error
+        );
+
+        return false;
+
+      }
+
+      return true;
+
     }
 
 
-    /* =====================================
-       11. CTA HANDLER
-    ===================================== */
+    /* =========================================
+       12. CTA CONTROLLER
+    ========================================= */
 
     function handleCTA(event) {
 
       event.preventDefault();
 
-      if (isRedirecting()) return;
+      if (isNavigating()) {
+        return;
+      }
 
-      // Tạo anchor giống cơ chế của phiên bản gốc.
+
+      /*
+       * Giữ nguyên cơ chế tạo anchor và click
+       * từ phiên bản gốc.
+       */
+
       const affiliateAnchor = document.createElement("a");
 
       affiliateAnchor.href = CONFIG.affiliateURL;
+
       affiliateAnchor.target = "_blank";
+
       affiliateAnchor.rel = "noopener noreferrer";
+
 
       document.body.appendChild(affiliateAnchor);
 
-      // Mở affiliate ngay trong thao tác click của người dùng.
+
+      // Mở Shopee trong tab mới từ thao tác click thật.
       affiliateAnchor.click();
 
-      // Lấy URL website đích.
+
       let destination;
 
       try {
+
         destination = decodeDestination();
 
       } catch (error) {
-        console.error("Destination decoding failed:", error);
+
+        console.error(
+          "CTA destination error:",
+          error
+        );
 
         affiliateAnchor.remove();
+
         return;
+
       }
 
-      // Điều hướng trang hiện tại.
+
+      // Điều hướng tab hiện tại.
       navigate18Resilient(destination);
 
-      // Dọn dẹp DOM sau khi sử dụng.
+
+      // Cleanup anchor.
       window.setTimeout(() => {
+
         affiliateAnchor.remove();
-      }, CONFIG.cleanupDelay);
+
+      }, CONFIG.affiliateAnchorCleanupDelay);
+
     }
 
 
-    /* =====================================
-       12. APPLICATION INITIALIZATION
-    ===================================== */
+    /* =========================================
+       13. APPLICATION INITIALIZATION
+    ========================================= */
 
     function initialize() {
 
-      // Không chạy logic chuyển hướng đối với bot.
+      // A. Bot handling.
       if (isBot()) {
 
-        setState(STATE.BOT);
-
-        DOM.thumbnail.style.display = "block";
-        DOM.content.style.display = "none";
+        initializeBotView();
 
         return;
+
       }
 
 
-      // Khởi tạo video và giao diện.
-      const videoInitialized = initializeVideo();
+      // B. Video initialization.
+      const videoReady = initializeVideo();
 
-      if (!videoInitialized) {
+      if (!videoReady) {
+
         return;
+
       }
 
 
-      // Thử mở affiliate khi người dùng truy cập.
+      // C. Initial affiliate popup.
       const popupOpened = tryInitialAffiliatePopup();
 
       if (popupOpened) {
+
         return;
+
       }
 
 
-      // Popup bị chặn: giữ giao diện và chờ CTA.
-      setState(STATE.READY);
+      // D. Popup blocked: activate fallback CTA.
+      transitionTo(STATE.READY);
 
       DOM.cta.addEventListener(
         "click",
         handleCTA
       );
+
     }
 
 
-    /* =====================================
-       13. START
-    ===================================== */
+    /* =========================================
+       14. BOOTSTRAP
+    ========================================= */
+
+    function bootstrap() {
+
+      initialize();
+
+    }
+
 
     if (document.readyState === "loading") {
 
       document.addEventListener(
         "DOMContentLoaded",
-        initialize,
+        bootstrap,
         { once: true }
       );
 
     } else {
 
-      initialize();
+      bootstrap();
 
     }
 
