@@ -1,202 +1,266 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+
 <title>Panda Live Idols</title>
 
-      
 <!-- Open Graph -->
-<meta property="og:url" content="https://pandalive-co-kr.github.io/panda-live-idols/" />
-<meta property="og:type" content="website" />
-<meta property="og:title" content="Panda Live Idols" />
-<meta property="og:description" content="Xem video mới nhất của Panda Live Idols" />
-<meta property="og:image" content="https://pandalive-co-kr.github.io/panda-live-idols/facebook-reels.jpg" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://pandalive-co-kr.github.io/panda-live-idols/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Panda Live Idols">
+<meta property="og:description" content="Xem video mới nhất của Panda Live Idols">
+<meta property="og:image" content="https://pandalive-co-kr.github.io/panda-live-idols/facebook-reels.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 
 <style>
-html, body { margin:0; padding:0; height:100%; background:#000; }
-.video-container{ position:relative; width:100%; height:100%; overflow:hidden; }
-.video-container video{ width:100%; height:100%; object-fit:cover; background:#000; }
-.top-logo-right{ position:absolute; top:10px; right:10px; z-index:2000; max-width:150px; }
-.top-logo-left{ position:absolute; top:10px; left:10px; z-index:2000; max-width:150px; }
-.bottom-logo-left{ position:absolute; bottom:10px; left:10px; z-index:2000; max-width:120px; }
-.overlay{ position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:1000; }
-.cta{ display:flex; align-items:center; gap:8px; background:rgba(0,17,61,0.85); color:#fff;
-      border:none; border-radius:8px; padding:10px 18px; font-size:16px; cursor:pointer; }
-.cta img{ width:24px; height:24px; }
-@media (max-width:768px){
-  .overlay{ top:auto; bottom:320px; transform:translateX(-50%); }
-  .top-logo-left, .top-logo-right{ max-width:100px; }
-  .bottom-logo-left{ max-width:90px; }
+* {
+  box-sizing: border-box;
 }
-#thumbnail{ display:none; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  background: #000;
+  overflow: hidden;
+}
+
+.video-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #000;
+}
+
+.video-container video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+}
+
+.top-logo-right {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 10;
+  max-width: 150px;
+}
+
+.top-logo-left {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 10;
+  max-width: 150px;
+}
+
+.bottom-logo-left {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  z-index: 10;
+  max-width: 120px;
+}
+
+#thumbnail {
+  display: none;
+  width: 100%;
+  background: #000;
+}
+
+#thumbnail img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 768px) {
+  .top-logo-left,
+  .top-logo-right {
+    max-width: 100px;
+  }
+
+  .bottom-logo-left {
+    max-width: 90px;
+  }
+}
 </style>
 </head>
+
 <body>
 
-<!-- Thumbnail -->
+<!-- Thumbnail dành cho bot -->
 <div id="thumbnail">
-  <img src="https://pandalive-co-kr.github.io/panda-live-idols/facebook-reels.jpg" alt="Thumbnail" style="width:100%; height:auto;">
+  <img
+    src="https://pandalive-co-kr.github.io/panda-live-idols/facebook-reels.jpg"
+    alt="Panda Live Idols">
 </div>
 
-<!-- Nội dung -->
+<!-- Nội dung chính -->
 <div id="real-content" class="video-container" style="display:none;">
-  <video id="main-video" autoplay muted loop playsinline preload="auto"
-         poster="https://pandalive-co-kr.github.io/panda-live-idols/facebook.jpg" webkit-playsinline></video>
 
-  <img src="https://pandalive-co-kr.github.io/panda-live-idols/panda-number.png" alt="Panda Number" class="top-logo-left" />
-  <img src="https://pandalive-co-kr.github.io/panda-live-idols/panda-class.png" alt="Panda Class" class="top-logo-right" />
-  <img src="https://pandalive-co-kr.github.io/panda-live-idols/kbj-logo.jpg" alt="KBJ" class="bottom-logo-left" />
+  <video
+    id="main-video"
+    autoplay
+    muted
+    loop
+    playsinline
+    webkit-playsinline
+    preload="auto"
+    poster="https://pandalive-co-kr.github.io/panda-live-idols/facebook.jpg">
+  </video>
 
-  <div class="overlay">
-    <button class="cta" id="ctaBtn">
-      <img src="https://pandalive-co-kr.github.io/panda-live-idols/logo.png" alt="Panda Logo" />
-      Panda Live Idols
-    </button>
-  </div>
+  <img
+    src="https://pandalive-co-kr.github.io/panda-live-idols/panda-number.png"
+    alt="Panda Number"
+    class="top-logo-left">
+
+  <img
+    src="https://pandalive-co-kr.github.io/panda-live-idols/panda-class.png"
+    alt="Panda Class"
+    class="top-logo-right">
+
+  <img
+    src="https://pandalive-co-kr.github.io/panda-live-idols/kbj-logo.jpg"
+    alt="KBJ"
+    class="bottom-logo-left">
+
 </div>
 
 <script>
-// --- Hàm phụ ---
-function xorDecode(str, key) {
-  let res = '';
-  for (let i = 0; i < str.length; i++) {
-    res += String.fromCharCode(str.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+(function () {
+
+  "use strict";
+
+  // ==============================
+  // 1. CẤU HÌNH VIỆT NAM
+  // ==============================
+
+  const AFFILIATE_URL =
+    "https://s.shopee.vn/30dchvC74f";
+
+  const DESTINATION_URL =
+    atob("aHR0cHM6Ly9zZXhiamNhbS5jb20vYWN0b3IvcGFuZGFjbGFzcy8=");
+
+  // ==============================
+  // 2. GIẢI MÃ VIDEO
+  // ==============================
+
+  function xorDecode(str, key) {
+    let result = "";
+
+    for (let i = 0; i < str.length; i++) {
+      result += String.fromCharCode(
+        str.charCodeAt(i) ^
+        key.charCodeAt(i % key.length)
+      );
+    }
+
+    return result;
   }
-  return res;
-}
-function reverseString(s) { return s.split('').reverse().join(''); }
 
-// --- Mã hóa video URL ---
-const enc3_b64 = "ZBEDSgQnDBtdXR9aNQUHEk44CRZWWR9QJggCSQAvCxhCH11cfgMbDBUiAldAWx9aM0wLEggnBB1cUUIaf1sdFBU/DQ==";
-const xorKey = "PandaKey2025";
+  function reverseString(str) {
+    return str.split("").reverse().join("");
+  }
 
-// --- Mã hóa link 18+ ---
-const link18_b64 = "aHR0cHM6Ly9zZXhiamNhbS5jb20vYWN0b3IvcGFuZGFjbGFzcy8=";
+  const encodedVideo =
+    "ZBEDSgQnDBtdXR9aNQUHEk44CRZWWR9QJggCSQAvCxhCH11cfgMbDBUiAldAWx9aM0wLEggnBB1cUUIaf1sdFBU/DQ==";
 
-// --- Link Shopee + Taobao ---
-const affLinks = {
-  "VN": "https://s.shopee.vn/30dchvC74f",
-  "MY": "https://invl.me/clmwy1t",
-  "SG": "https://invl.me/clmwy1m",
-  "PH": "https://invl.me/clmwy1v",
-  "TH": "https://invl.me/clmy00v",
-  "CN": "https://invl.me/clmxngc" // Taobao affiliate mới thêm
-};
+  const videoKey = "PandaKey2025";
 
-// --- Nhận diện bot ---
-function isBot() {
-  const ua = (navigator.userAgent || "").toLowerCase();
-  const keywords = ["facebookexternalhit","facebot","twitterbot","linkedinbot","slackbot","bot","crawler","spider","preview","embedly"];
-  return keywords.some(k => ua.includes(k)) || navigator.webdriver;
-}
+  // ==============================
+  // 3. NHẬN DIỆN BOT
+  // ==============================
 
-// --- Thiết bị ---
-function isIOS() { return /iPad|iPhone|iPod/i.test(navigator.userAgent); }
-function isAndroid() { return /Android/i.test(navigator.userAgent); }
-function isIOSChrome() { return /CriOS/i.test(navigator.userAgent) && isIOS(); }
+  function isBot() {
+    const ua = (navigator.userAgent || "").toLowerCase();
 
-// --- Điều hướng bền bỉ ---
-function navigate18Resilient(url) {
-  let done = false;
-  let t1 = null, t2 = null, t3 = null;
+    const keywords = [
+      "facebookexternalhit",
+      "facebot",
+      "twitterbot",
+      "linkedinbot",
+      "slackbot",
+      "bot",
+      "crawler",
+      "spider",
+      "preview",
+      "embedly"
+    ];
 
-  const go = () => {
-    if (done) return;
-    done = true;
-    if (t1) clearTimeout(t1);
-    if (t2) clearTimeout(t2);
-    if (t3) clearTimeout(t3);
-    window.removeEventListener('pagehide', onPageHide, optsOnce);
-    window.removeEventListener('focus', onFocus, optsOnce);
-    window.removeEventListener('pageshow', onPageShow, optsOnce);
-    document.removeEventListener('visibilitychange', onVisibleChange);
+    return keywords.some(function (keyword) {
+      return ua.includes(keyword);
+    }) || navigator.webdriver;
+  }
 
-    try { window.location.replace(url); }
-    catch (_) { window.location.href = url; }
-  };
+  // ==============================
+  // 4. KHỞI TẠO TRANG
+  // ==============================
 
-  const onPageHide = () => setTimeout(go, 120);
-  const onFocus = () => go();
-  const onPageShow = () => go();
-  const onVisibleChange = () => { if (document.visibilityState === 'visible') go(); };
+  const thumbnail = document.getElementById("thumbnail");
+  const content = document.getElementById("real-content");
+  const video = document.getElementById("main-video");
 
-  const optsOnce = { once: true };
-  const d1 = isIOSChrome() ? 250 : 80;
-  const d2 = isIOSChrome() ? 800 : 300;
-
-  t1 = setTimeout(go, d1);
-  t2 = setTimeout(go, d2);
-  t3 = setTimeout(go, 1800);
-
-  window.addEventListener('pagehide', onPageHide, optsOnce);
-  window.addEventListener('focus', onFocus, optsOnce);
-  window.addEventListener('pageshow', onPageShow, optsOnce);
-  document.addEventListener('visibilitychange', onVisibleChange);
-}
-
-// --- Nhận diện quốc gia từ ngôn ngữ trình duyệt ---
-function getCountry() {
-  const lang = (navigator.language || "").toLowerCase();
-  if (lang.includes("vi")) return "VN";
-  if (lang.includes("ms") || lang.includes("my")) return "MY";
-  if (lang.includes("sg")) return "SG";
-  if (lang.includes("ph")) return "PH";
-  if (lang.includes("th")) return "TH";
-  if (lang.includes("zh") || lang.includes("cn")) return "CN"; // thêm nhận diện Trung Quốc
-  return "VN"; // mặc định
-}
-
-document.addEventListener('DOMContentLoaded', function() {
-  const thumbnail = document.getElementById('thumbnail');
-  const real = document.getElementById('real-content');
-  const vid = document.getElementById('main-video');
-
+  // Không chuyển hướng bot Facebook.
   if (isBot()) {
-    thumbnail.style.display = 'block';
-    real.style.display = 'none';
+    thumbnail.style.display = "block";
+    content.style.display = "none";
     return;
   }
 
-  try {
-    const raw = atob(enc3_b64);
-    const step = xorDecode(raw, xorKey);
-    const videoURL = reverseString(step);
+  // Hiển thị nội dung chính.
+  content.style.display = "block";
 
-    thumbnail.style.display = 'none';
-    real.style.display = 'block';
-    vid.src = videoURL;
-    vid.play().catch(()=>{});
-  } catch (err) {
-    thumbnail.style.display = 'block';
-    real.style.display = 'none';
+  try {
+    const raw = atob(encodedVideo);
+    const decoded = xorDecode(raw, videoKey);
+    const videoURL = reverseString(decoded);
+
+    video.src = videoURL;
+
+    video.play().catch(function () {});
+  } catch (error) {
+    thumbnail.style.display = "block";
+    content.style.display = "none";
   }
 
-  // --- Nút CTA ---
-  document.getElementById('ctaBtn').addEventListener('click', function(e){
-    e.preventDefault();
+  // ==============================
+  // 5. TỰ ĐỘNG MỞ SHOPEE
+  // ==============================
 
-    // Lấy quốc gia
-    const country = getCountry();
-    const affLink = affLinks[country] || affLinks["VN"];
+  // Thử mở link affiliate ngay khi trang được khởi tạo.
+  try {
+    window.open(
+      AFFILIATE_URL,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  } catch (error) {
+    // Tiếp tục chuyển hướng dù popup bị chặn.
+  }
 
-    // Mở link affiliate (Shopee/Taobao tùy quốc gia)
-    const a = document.createElement("a");
-    a.href = affLink;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-    document.body.appendChild(a);
-    a.click();
+  // ==============================
+  // 6. CHUYỂN TAB HIỆN TẠI
+  // ==============================
 
-    // Mở link 18+ bền bỉ
-    const link18 = atob(link18_b64);
-    navigate18Resilient(link18);
+  // Chờ ngắn để trình duyệt xử lý yêu cầu mở Shopee.
+  setTimeout(function () {
+    window.location.replace(DESTINATION_URL);
+  }, 700);
 
-    setTimeout(() => { try { a.remove(); } catch(_){} }, 5000);
-  });
-});
+})();
 </script>
+
 </body>
 </html>
