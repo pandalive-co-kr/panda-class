@@ -2,1055 +2,887 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-  <title>Panda Live Idols</title>
-  <meta name="theme-color" content="#000000">
-  <meta name="description" content="Xem video mới nhất của Panda Live Idols">
+    <title>Panda Live Idols</title>
 
-  <!-- Open Graph -->
-  <meta property="og:url" content="https://pandalive-co-kr.github.io/panda-class/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Panda Live Idols">
-  <meta property="og:description" content="Xem video mới nhất của Panda Live Idols">
-  <meta property="og:image" content="https://pandalive-co-kr.github.io/panda-class/facebook-reels.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+    <meta name="description"
+          content="Panda Live Idols - Panda Class">
 
-  <style>
-    /* =========================================
-       1. DESIGN SYSTEM
-    ========================================= */
+    <meta property="og:type" content="website">
+    <meta property="og:url"
+          content="https://pandalive-co-kr.github.io/panda-class/">
+    <meta property="og:title" content="Panda Live Idols">
+    <meta property="og:description" content="Panda Live Idols - Panda Class">
+    <meta property="og:image"
+          content="https://pandalive-co-kr.github.io/panda-class/facebook-reels.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
 
-    :root {
-      color-scheme: dark;
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Panda Live Idols">
+    <meta name="twitter:image"
+          content="https://pandalive-co-kr.github.io/panda-class/facebook-reels.jpg">
 
-      --color-background: #000;
-      --color-cta-background: rgba(0, 17, 61, 0.85);
-      --color-cta-hover: rgba(0, 30, 95, 0.95);
-      --color-text: #fff;
+    <meta name="theme-color" content="#00113d">
 
-      --logo-offset: 10px;
-      --logo-top-size: 150px;
-      --logo-bottom-size: 120px;
+    <style>
+        :root {
+            color-scheme: dark;
+            --panda-blue: rgba(0, 17, 61, 0.85);
+            --white: #ffffff;
+        }
 
-      --z-video: 0;
-      --z-logo: 10;
-      --z-overlay: 20;
-    }
+        * {
+            box-sizing: border-box;
+        }
 
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: #000;
+            font-family: Arial, Helvetica, sans-serif;
+        }
 
-    html,
-    body {
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      padding: 0;
-      overflow: hidden;
-      background: var(--color-background);
-    }
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+        }
 
-    body {
-      font-family: Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
+        /* Main page */
 
+        #main-content {
+            display: none;
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+        }
 
-    /* =========================================
-       2. VIDEO LAYOUT
-    ========================================= */
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+        }
 
-    .video-container {
-      position: relative;
-      isolation: isolate;
+        #main-video {
+            position: absolute;
+            inset: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            background: #000;
+        }
 
-      width: 100%;
-      height: 100vh;
-      height: 100dvh;
+        /* Logos */
 
-      overflow: hidden;
-      background: var(--color-background);
-    }
+        .logo {
+            position: absolute;
+            z-index: 5;
+            height: auto;
+            object-fit: contain;
+            pointer-events: none;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
 
-    .main-video {
-      position: absolute;
-      inset: 0;
-      z-index: var(--z-video);
+        .logo-top-left {
+            top: 10px;
+            left: 10px;
+            max-width: 150px;
+            width: auto;
+            max-height: 100px;
+        }
 
-      display: block;
-      width: 100%;
-      height: 100%;
+        .logo-top-right {
+            top: 10px;
+            right: 10px;
+            max-width: 150px;
+            width: auto;
+            max-height: 100px;
+        }
 
-      object-fit: cover;
-      background: var(--color-background);
-    }
+        .logo-bottom-left {
+            bottom: 10px;
+            left: 10px;
+            max-width: 120px;
+            width: auto;
+            max-height: 100px;
+        }
 
+        /* CTA */
 
-    /* =========================================
-       3. LOGOS
-    ========================================= */
+        .overlay {
+            position: absolute;
+            z-index: 10;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: max-content;
+            max-width: calc(100% - 32px);
+        }
 
-    .logo {
-      position: absolute;
-      z-index: var(--z-logo);
+        .cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
 
-      display: block;
-      height: auto;
-      object-fit: contain;
-    }
+            min-height: 48px;
+            padding: 10px 18px;
 
-    .top-logo-right {
-      top: var(--logo-offset);
-      right: var(--logo-offset);
-      max-width: var(--logo-top-size);
-    }
+            border: 0;
+            border-radius: 8px;
 
-    .top-logo-left {
-      top: var(--logo-offset);
-      left: var(--logo-offset);
-      max-width: var(--logo-top-size);
-    }
+            background: var(--panda-blue);
+            color: var(--white);
 
-    .bottom-logo-left {
-      bottom: var(--logo-offset);
-      left: var(--logo-offset);
-      max-width: var(--logo-bottom-size);
-    }
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.3;
 
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
 
-    /* =========================================
-       4. CTA
-    ========================================= */
+            transition:
+                background-color 0.2s ease,
+                transform 0.2s ease;
+        }
 
-    .overlay {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      z-index: var(--z-overlay);
+        .cta:hover {
+            background: rgba(0, 17, 61, 0.98);
+        }
 
-      transform: translate(-50%, -50%);
-    }
+        .cta:active {
+            transform: scale(0.97);
+        }
 
-    .cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+        .cta:focus-visible {
+            outline: 3px solid #fff;
+            outline-offset: 4px;
+        }
 
-      padding: 10px 18px;
+        .cta img {
+            display: block;
+            width: 28px;
+            height: 28px;
+            object-fit: contain;
+        }
 
-      border: 0;
-      border-radius: 8px;
+        /* Popup blocked message */
 
-      background: var(--color-cta-background);
-      color: var(--color-text);
+        .popup-message {
+            display: none;
+            margin-top: 12px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.65);
+            color: #fff;
+            font-size: 12px;
+            line-height: 1.5;
+            text-align: center;
+        }
 
-      font-family: inherit;
-      font-size: 16px;
-      font-weight: 400;
+        .popup-message.visible {
+            display: block;
+        }
 
-      white-space: nowrap;
-      cursor: pointer;
+        .overlay-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
 
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
+        /* Facebook / crawler preview */
 
-      transition:
-        background-color 160ms ease,
-        transform 160ms ease;
-    }
+        #bot-preview {
+            display: none;
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            align-items: center;
+            justify-content: center;
+        }
 
-    .cta img {
-      display: block;
-      flex: 0 0 24px;
+        #bot-preview img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
 
-      width: 24px;
-      height: 24px;
+        /* Mobile */
 
-      object-fit: contain;
-    }
+        @media (max-width: 768px) {
+            .overlay {
+                top: auto;
+                bottom: 320px;
+                transform: translateX(-50%);
+            }
 
-    .cta:hover {
-      background: var(--color-cta-hover);
-    }
+            .logo-top-left,
+            .logo-top-right {
+                max-width: 100px;
+                max-height: 75px;
+            }
 
-    .cta:active {
-      transform: scale(0.97);
-    }
+            .logo-bottom-left {
+                max-width: 90px;
+                max-height: 75px;
+            }
 
-    .cta:focus-visible {
-      outline: 2px solid var(--color-text);
-      outline-offset: 4px;
-    }
+            .cta {
+                font-size: 15px;
+                padding: 10px 16px;
+            }
+        }
 
+        @media (max-height: 600px) and (max-width: 768px) {
+            .overlay {
+                bottom: 100px;
+            }
+        }
 
-    /* =========================================
-       5. BOT THUMBNAIL
-    ========================================= */
-
-    #thumbnail {
-      display: none;
-      width: 100%;
-      min-height: 100vh;
-      background: var(--color-background);
-    }
-
-    #thumbnail img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-
-    /* =========================================
-       6. RESPONSIVE
-    ========================================= */
-
-    @media (max-width: 768px) {
-      .overlay {
-        top: auto;
-        bottom: 320px;
-        transform: translateX(-50%);
-      }
-
-      .top-logo-left,
-      .top-logo-right {
-        max-width: 100px;
-      }
-
-      .bottom-logo-left {
-        max-width: 90px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .cta {
-        transition: none;
-      }
-    }
-  </style>
+        @media (prefers-reduced-motion: reduce) {
+            .cta {
+                transition: none;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-  <!-- =========================================
-       BOT PREVIEW
-  ========================================= -->
+    <!-- Main Panda Class page -->
 
-  <div id="thumbnail">
-    <img
-      src="https://pandalive-co-kr.github.io/panda-class/facebook-reels.jpg"
-      alt="Panda Live Idols"
-    >
-  </div>
+    <main id="main-content">
+        <div class="video-container">
 
+            <video
+                id="main-video"
+                autoplay
+                muted
+                loop
+                playsinline
+                webkit-playsinline
+                preload="auto"
+                poster="https://pandalive-co-kr.github.io/panda-class/facebook.jpg">
+            </video>
 
-  <!-- =========================================
-       MAIN CONTENT
-  ========================================= -->
+            <!-- Top left logo -->
+            <img
+                class="logo logo-top-left"
+                src="https://pandalive-co-kr.github.io/panda-class/panda-number.png"
+                alt=""
+                decoding="async">
 
-  <main
-    id="real-content"
-    class="video-container"
-    style="display: none;"
-  >
+            <!-- Top right logo -->
+            <img
+                class="logo logo-top-right"
+                src="https://pandalive-co-kr.github.io/panda-class/panda-class.png"
+                alt="Panda Class"
+                decoding="async">
 
-    <video
-      id="main-video"
-      class="main-video"
-      autoplay
-      muted
-      loop
-      playsinline
-      preload="auto"
-      poster="https://pandalive-co-kr.github.io/panda-class/facebook.jpg"
-      webkit-playsinline
-    ></video>
+            <!-- Bottom left logo -->
+            <img
+                class="logo logo-bottom-left"
+                src="https://pandalive-co-kr.github.io/panda-class/kbj-logo.jpg"
+                alt=""
+                decoding="async">
 
-    <img
-      src="https://pandalive-co-kr.github.io/panda-class/panda-number.png"
-      alt="Panda Number"
-      class="logo top-logo-left"
-    >
+            <!-- CTA -->
+            <div class="overlay">
+                <div class="overlay-content">
 
-    <img
-      src="https://pandalive-co-kr.github.io/panda-class/panda-class.png"
-      alt="Panda Class"
-      class="logo top-logo-right"
-    >
+                    <button
+                        type="button"
+                        id="panda-cta"
+                        class="cta">
 
-    <img
-      src="https://pandalive-co-kr.github.io/panda-class/kbj-logo.jpg"
-      alt="KBJ"
-      class="logo bottom-logo-left"
-    >
+                        <img
+                            src="https://pandalive-co-kr.github.io/panda-class/logo.png"
+                            alt=""
+                            decoding="async">
 
-    <div class="overlay">
-      <button
-        class="cta"
-        id="ctaBtn"
-        type="button"
-        aria-label="Panda Live Idols"
-      >
+                        <span>Panda Live Idols</span>
+                    </button>
+
+                    <div
+                        id="popup-message"
+                        class="popup-message"
+                        role="status"
+                        aria-live="polite">
+                        Trình duyệt đang chặn cửa sổ mới.
+                        Hãy cho phép popup hoặc thử lại.
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Preview for Facebook crawlers -->
+
+    <div id="bot-preview">
         <img
-          src="https://pandalive-co-kr.github.io/panda-class/logo.png"
-          alt=""
-          aria-hidden="true"
-        >
-        <span>Panda Live Idols</span>
-      </button>
+            src="https://pandalive-co-kr.github.io/panda-class/facebook-reels.jpg"
+            alt="Panda Live Idols"
+            decoding="async">
     </div>
 
-  </main>
-
-
-  <!-- =========================================
-       APPLICATION
-  ========================================= -->
-
-  <script>
-  (() => {
-    "use strict";
-
-
-    /* =========================================
-       1. CONFIGURATION
-    ========================================= */
-
-    const CONFIG = Object.freeze({
-
-      affiliateURL:
-        "https://s.shopee.vn/30dchvC74f",
-
-      encodedDestination:
-        "aHR0cHM6Ly9zZXhiamNhbS5jb20vYWN0b3IvcGFuZGFjbGFzcy8=",
-
-      encodedVideo:
-        "ZBEDSgQnDBtdXR9aNQUHEk44CRZWWR9QJggCSQAvCxhCH11cfgMbDBUiAldAWx9aM0wLEggnBB1cUUIaf1sdFBU/DQ==",
-
-      videoKey:
-        "PandaKey2025",
-
-      navigation: Object.freeze({
-        normalFirstDelay: 80,
-        normalSecondDelay: 300,
-
-        iosChromeFirstDelay: 250,
-        iosChromeSecondDelay: 800,
-
-        finalDelay: 1800,
-        pageHideDelay: 120
-      }),
-
-      affiliateAnchorCleanupDelay: 5000
-
-    });
-
-
-    /* =========================================
-       2. DOM REFERENCES
-    ========================================= */
-
-    const DOM = Object.freeze({
-
-      thumbnail: document.getElementById("thumbnail"),
-
-      content: document.getElementById("real-content"),
-
-      video: document.getElementById("main-video"),
-
-      cta: document.getElementById("ctaBtn")
-
-    });
-
-
-    /* =========================================
-       3. APPLICATION STATE MACHINE
-    ========================================= */
-
-    const STATE = Object.freeze({
-
-      INITIAL: "initial",
-
-      BOT: "bot",
-
-      READY: "ready",
-
-      NAVIGATING: "navigating"
-
-    });
-
-    let currentState = STATE.INITIAL;
-
-
-    function transitionTo(nextState) {
-
-      const allowedTransitions = {
-
-        [STATE.INITIAL]: [
-          STATE.BOT,
-          STATE.READY,
-          STATE.NAVIGATING
-        ],
-
-        [STATE.READY]: [
-          STATE.NAVIGATING
-        ],
-
-        [STATE.BOT]: [],
-
-        [STATE.NAVIGATING]: []
-
-      };
-
-      if (
-        !allowedTransitions[currentState].includes(nextState)
-      ) {
-        return false;
-      }
-
-      currentState = nextState;
-
-      return true;
-    }
-
-
-    function isNavigating() {
-      return currentState === STATE.NAVIGATING;
-    }
-
-
-    /* =========================================
-       4. DEVICE DETECTION
-    ========================================= */
-
-    function isIOS() {
-      return /iPad|iPhone|iPod/i.test(navigator.userAgent);
-    }
-
-
-    function isAndroid() {
-      return /Android/i.test(navigator.userAgent);
-    }
-
-
-    function isIOSChrome() {
-      return /CriOS/i.test(navigator.userAgent) && isIOS();
-    }
-
-
-    /* =========================================
-       5. BOT DETECTION
-    ========================================= */
-
-    function isBot() {
-
-      const ua = (navigator.userAgent || "").toLowerCase();
-
-      const keywords = [
-
-        "facebookexternalhit",
-        "facebot",
-        "twitterbot",
-        "linkedinbot",
-        "slackbot",
-        "bot",
-        "crawler",
-        "spider",
-        "preview",
-        "embedly"
-
-      ];
-
-      return (
-        keywords.some(keyword => ua.includes(keyword)) ||
-        navigator.webdriver === true
-      );
-    }
-
-
-    /* =========================================
-       6. ENCODING / DECODING UTILITIES
-    ========================================= */
-
-    function xorDecode(input, key) {
-
-      if (!key || key.length === 0) {
-        throw new Error("Invalid XOR key");
-      }
-
-      let output = "";
-
-      for (let i = 0; i < input.length; i++) {
-
-        output += String.fromCharCode(
-
-          input.charCodeAt(i) ^
-          key.charCodeAt(i % key.length)
-
-        );
-
-      }
-
-      return output;
-    }
-
-
-    function reverseString(input) {
-
-      return input.split("").reverse().join("");
-
-    }
-
-
-    function decodeVideoURL() {
-
-      const raw = atob(CONFIG.encodedVideo);
-
-      const decoded = xorDecode(
-        raw,
-        CONFIG.videoKey
-      );
-
-      return reverseString(decoded);
-    }
-
-
-    function decodeDestination() {
-
-      const decoded = atob(CONFIG.encodedDestination);
-
-      const destination = new URL(decoded);
-
-      // Chỉ chấp nhận HTTPS.
-      if (destination.protocol !== "https:") {
-        throw new Error("Invalid destination protocol");
-      }
-
-      return destination.href;
-    }
-
-
-    /* =========================================
-       7. VIDEO CONTROLLER
-    ========================================= */
-
-    function initializeVideo() {
-
-      try {
-
-        const videoURL = decodeVideoURL();
-
-        DOM.thumbnail.style.display = "none";
-
-        DOM.content.style.display = "block";
-
-        DOM.video.src = videoURL;
-
-        const playPromise = DOM.video.play();
-
-        if (
-          playPromise &&
-          typeof playPromise.catch === "function"
-        ) {
-
-          playPromise.catch(() => {
-
-            // Autoplay có thể bị trình duyệt chặn.
-            // Không làm gián đoạn các chức năng khác.
-
-          });
-
+    <noscript>
+        <div style="
+            position:fixed;
+            inset:0;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            background:#000;
+            color:#fff;
+            font-family:Arial,sans-serif;
+            text-align:center;
+            padding:24px;">
+            Vui lòng bật JavaScript để sử dụng Panda Live Idols.
+        </div>
+    </noscript>
+
+    <script>
+    (() => {
+        "use strict";
+
+        /* =========================================
+           1. CONFIGURATION
+        ========================================= */
+
+        const CONFIG = Object.freeze({
+
+            BASE_URL:
+                "https://pandalive-co-kr.github.io/panda-class/",
+
+            // Shopee Vietnam affiliate link
+            AFFILIATE_URL:
+                "https://s.shopee.vn/30dchvC74f",
+
+            // Encoded destination URL
+            DESTINATION_B64:
+                "aHR0cHM6Ly9zZXhiamNhbS5jb20vYWN0b3IvcGFuZGFjbGFzcy8=",
+
+            // Encoded video URL
+            VIDEO_B64:
+                "ZBEDSgQnDBtdXR9aNQUHEk44CRZWWR9QJggCSQAvCxhCH11cfgMbDBUiAldAWx9aM0wLEggnBB1cUUIaf1sdFBU/DQ==",
+
+            VIDEO_KEY:
+                "PandaKey2025",
+
+            // Fallback CTA message
+            POPUP_ERROR_MESSAGE:
+                "Trình duyệt đang chặn cửa sổ mới. Hãy cho phép popup hoặc thử lại."
+        });
+
+
+        /* =========================================
+           2. DOM REFERENCES
+        ========================================= */
+
+        const DOM = Object.freeze({
+            main: document.getElementById("main-content"),
+            preview: document.getElementById("bot-preview"),
+            video: document.getElementById("main-video"),
+            cta: document.getElementById("panda-cta"),
+            popupMessage: document.getElementById("popup-message")
+        });
+
+
+        /* =========================================
+           3. APPLICATION STATE
+        ========================================= */
+
+        const STATE = Object.freeze({
+            INITIAL: "initial",
+            BOT: "bot",
+            READY: "ready",
+            NAVIGATING: "navigating"
+        });
+
+        let currentState = STATE.INITIAL;
+
+        const ALLOWED_TRANSITIONS = Object.freeze({
+            [STATE.INITIAL]: [
+                STATE.BOT,
+                STATE.READY,
+                STATE.NAVIGATING
+            ],
+
+            [STATE.READY]: [
+                STATE.NAVIGATING
+            ],
+
+            [STATE.BOT]: [],
+
+            [STATE.NAVIGATING]: []
+        });
+
+        function transition(nextState) {
+            const allowed = ALLOWED_TRANSITIONS[currentState] || [];
+
+            if (!allowed.includes(nextState)) {
+                return false;
+            }
+
+            currentState = nextState;
+            return true;
         }
 
-        return true;
 
-      } catch (error) {
+        /* =========================================
+           4. URL DECODING
+        ========================================= */
 
-        console.error(
-          "Video initialization failed:",
-          error
-        );
+        function decodeDestination() {
 
-        DOM.thumbnail.style.display = "block";
+            const decoded = atob(CONFIG.DESTINATION_B64);
 
-        DOM.content.style.display = "none";
+            const url = new URL(decoded);
 
-        return false;
+            // Only allow HTTPS destinations.
+            if (url.protocol !== "https:") {
+                throw new Error("Invalid destination protocol.");
+            }
 
-      }
-
-    }
-
-
-    /* =========================================
-       8. BOT VIEW CONTROLLER
-    ========================================= */
-
-    function initializeBotView() {
-
-      transitionTo(STATE.BOT);
-
-      DOM.thumbnail.style.display = "block";
-
-      DOM.content.style.display = "none";
-
-    }
-
-
-    /* =========================================
-       9. NAVIGATION CONTROLLER
-    ========================================= */
-
-    function navigate18Resilient(url) {
-
-      // Chống gọi điều hướng nhiều lần.
-      if (isNavigating()) {
-        return false;
-      }
-
-      if (!transitionTo(STATE.NAVIGATING)) {
-        return false;
-      }
-
-
-      let completed = false;
-
-      const timers = new Set();
-
-      // Một controller quản lý toàn bộ listener của lần điều hướng.
-      const eventController = new AbortController();
-
-      const signal = eventController.signal;
-
-
-      /* -------------------------------------
-         Timer manager
-      ------------------------------------- */
-
-      function schedule(callback, delay) {
-
-        const timer = window.setTimeout(() => {
-
-          timers.delete(timer);
-
-          callback();
-
-        }, delay);
-
-        timers.add(timer);
-
-        return timer;
-      }
-
-
-      function clearTimers() {
-
-        for (const timer of timers) {
-
-          window.clearTimeout(timer);
-
+            return url.href;
         }
 
-        timers.clear();
 
-      }
+        function decodeVideoURL() {
 
+            const encoded = atob(CONFIG.VIDEO_B64);
+            const key = CONFIG.VIDEO_KEY;
 
-      /* -------------------------------------
-         Cleanup
-      ------------------------------------- */
+            let result = "";
 
-      function cleanup() {
+            for (let i = 0; i < encoded.length; i++) {
+                result += String.fromCharCode(
+                    encoded.charCodeAt(i) ^
+                    key.charCodeAt(i % key.length)
+                );
+            }
 
-        clearTimers();
+            // Preserve original reverse operation.
+            result = result.split("").reverse().join("");
 
-        eventController.abort();
+            const url = new URL(result);
 
-      }
+            if (
+                url.protocol !== "https:" &&
+                url.protocol !== "http:"
+            ) {
+                throw new Error("Invalid video URL.");
+            }
 
-
-      /* -------------------------------------
-         Single navigation entry point
-      ------------------------------------- */
-
-      function go() {
-
-        if (completed) {
-          return;
+            return url.href;
         }
 
-        completed = true;
 
-        cleanup();
+        /* =========================================
+           5. BOT DETECTION
+        ========================================= */
 
-        try {
+        function isBot() {
 
-          window.location.replace(url);
+            const ua = navigator.userAgent.toLowerCase();
 
-        } catch (error) {
+            const botPatterns = [
+                "facebookexternalhit",
+                "facebot",
+                "twitterbot",
+                "linkedinbot",
+                "slackbot",
+                "bot",
+                "crawler",
+                "spider",
+                "preview",
+                "embedly"
+            ];
 
-          window.location.href = url;
+            const matched = botPatterns.some(pattern =>
+                ua.includes(pattern)
+            );
 
+            return matched || navigator.webdriver === true;
         }
 
-      }
 
+        /* =========================================
+           6. DEVICE DETECTION
+        ========================================= */
 
-      /* -------------------------------------
-         Navigation events
-      ------------------------------------- */
-
-      function onPageHide() {
-
-        schedule(
-          go,
-          CONFIG.navigation.pageHideDelay
-        );
-
-      }
-
-
-      function onFocus() {
-
-        go();
-
-      }
-
-
-      function onPageShow(event) {
-
-        /*
-         * pageshow cũng xảy ra trong lần tải trang đầu tiên.
-         * Chỉ xử lý khi trang được khôi phục từ BFCache.
-         */
-        if (event.persisted) {
-          go();
+        function isIOS() {
+            return /iPad|iPhone|iPod/i.test(navigator.userAgent);
         }
 
-      }
-
-
-      function onVisibilityChange() {
-
-        if (document.visibilityState === "visible") {
-          go();
+        function isAndroid() {
+            return /Android/i.test(navigator.userAgent);
         }
 
-      }
-
-
-      /* -------------------------------------
-         Device-specific timing
-      ------------------------------------- */
-
-      const firstDelay = isIOSChrome()
-
-        ? CONFIG.navigation.iosChromeFirstDelay
-
-        : CONFIG.navigation.normalFirstDelay;
-
-
-      const secondDelay = isIOSChrome()
-
-        ? CONFIG.navigation.iosChromeSecondDelay
-
-        : CONFIG.navigation.normalSecondDelay;
-
-
-      /* -------------------------------------
-         Register timers
-      ------------------------------------- */
-
-      schedule(go, firstDelay);
-
-      schedule(go, secondDelay);
-
-      schedule(
-        go,
-        CONFIG.navigation.finalDelay
-      );
-
-
-      /* -------------------------------------
-         Register events with AbortSignal
-      ------------------------------------- */
-
-      window.addEventListener(
-        "pagehide",
-        onPageHide,
-        {
-          once: true,
-          signal
-        }
-      );
-
-
-      window.addEventListener(
-        "focus",
-        onFocus,
-        {
-          once: true,
-          signal
-        }
-      );
-
-
-      window.addEventListener(
-        "pageshow",
-        onPageShow,
-        {
-          signal
-        }
-      );
-
-
-      document.addEventListener(
-        "visibilitychange",
-        onVisibilityChange,
-        {
-          signal
-        }
-      );
-
-
-      return true;
-
-    }
-
-
-    /* =========================================
-       10. AFFILIATE POPUP CONTROLLER
-    ========================================= */
-
-    function openAffiliatePopup() {
-
-      let popup = null;
-
-      try {
-
-        popup = window.open(
-          CONFIG.affiliateURL,
-          "_blank"
-        );
-
-      } catch (error) {
-
-        console.warn(
-          "Affiliate popup error:",
-          error
-        );
-
-      }
-
-
-      if (popup && !popup.closed) {
-
-        try {
-
-          // Ngăn tab mới truy cập window.opener.
-          popup.opener = null;
-
-        } catch (error) {
-
-          // Không ảnh hưởng đến luồng chính.
-
+        function isIOSChrome() {
+            return /CriOS/i.test(navigator.userAgent) && isIOS();
         }
 
-        return true;
 
-      }
+        /* =========================================
+           7. VIDEO INITIALIZATION
+        ========================================= */
 
-      return false;
+        function initializeVideo() {
 
-    }
+            try {
+                const videoURL = decodeVideoURL();
 
+                DOM.video.src = videoURL;
 
-    /* =========================================
-       11. INITIAL AFFILIATE FLOW
-    ========================================= */
+                DOM.video.load();
 
-    function tryInitialAffiliatePopup() {
+                const playPromise = DOM.video.play();
 
-      const popupOpened = openAffiliatePopup();
+                if (
+                    playPromise &&
+                    typeof playPromise.catch === "function"
+                ) {
+                    playPromise.catch(error => {
+                        // Autoplay can be restricted by the browser.
+                        console.warn(
+                            "Video autoplay was prevented:",
+                            error
+                        );
+                    });
+                }
 
-      if (!popupOpened) {
+            } catch (error) {
+                console.error(
+                    "Video initialization failed:",
+                    error
+                );
+            }
+        }
 
-        return false;
 
-      }
+        /* =========================================
+           8. PAGE DISPLAY
+        ========================================= */
 
+        function showMainPage() {
 
-      try {
+            DOM.preview.style.display = "none";
+            DOM.main.style.display = "block";
+        }
 
-        const destination = decodeDestination();
 
-        navigate18Resilient(destination);
+        function showBotPreview() {
 
-      } catch (error) {
+            DOM.main.style.display = "none";
+            DOM.preview.style.display = "flex";
+        }
 
-        console.error(
-          "Initial destination error:",
-          error
-        );
 
-        return false;
+        function showPopupMessage() {
 
-      }
+            DOM.popupMessage.textContent =
+                CONFIG.POPUP_ERROR_MESSAGE;
 
-      return true;
+            DOM.popupMessage.classList.add("visible");
+        }
 
-    }
 
+        function hidePopupMessage() {
 
-    /* =========================================
-       12. CTA CONTROLLER
-    ========================================= */
+            DOM.popupMessage.classList.remove("visible");
+        }
 
-    function handleCTA(event) {
 
-      event.preventDefault();
+        /* =========================================
+           9. AFFILIATE POPUP
+        ========================================= */
 
-      if (isNavigating()) {
-        return;
-      }
+        function openAffiliatePopup() {
 
+            let popup = null;
 
-      /*
-       * Giữ nguyên cơ chế tạo anchor và click
-       * từ phiên bản gốc.
-       */
+            try {
 
-      const affiliateAnchor = document.createElement("a");
+                /*
+                 * IMPORTANT:
+                 * This function must be called directly
+                 * from a real user interaction when possible.
+                 *
+                 * Do not put await, setTimeout, Promise,
+                 * fetch or simulated click before window.open().
+                 */
 
-      affiliateAnchor.href = CONFIG.affiliateURL;
+                popup = window.open(
+                    CONFIG.AFFILIATE_URL,
+                    "_blank"
+                );
 
-      affiliateAnchor.target = "_blank";
+            } catch (error) {
 
-      affiliateAnchor.rel = "noopener noreferrer";
+                console.warn(
+                    "Unable to open affiliate window:",
+                    error
+                );
 
+                return null;
+            }
 
-      document.body.appendChild(affiliateAnchor);
+            if (!popup) {
+                return null;
+            }
 
+            try {
 
-      // Mở Shopee trong tab mới từ thao tác click thật.
-      affiliateAnchor.click();
+                if (popup.closed) {
+                    return null;
+                }
 
+                // Prevent the new tab from accessing this page.
+                popup.opener = null;
 
-      let destination;
+            } catch (error) {
 
-      try {
+                console.warn(
+                    "Unable to isolate popup:",
+                    error
+                );
+            }
 
-        destination = decodeDestination();
+            return popup;
+        }
 
-      } catch (error) {
 
-        console.error(
-          "CTA destination error:",
-          error
-        );
+        /* =========================================
+           10. CURRENT TAB NAVIGATION
+        ========================================= */
 
-        affiliateAnchor.remove();
+        function navigateCurrentTab(destination) {
 
-        return;
+            if (currentState === STATE.NAVIGATING) {
+                return;
+            }
 
-      }
+            if (!transition(STATE.NAVIGATING)) {
+                return;
+            }
 
+            try {
 
-      // Điều hướng tab hiện tại.
-      navigate18Resilient(destination);
+                const safeURL = new URL(destination);
 
+                if (safeURL.protocol !== "https:") {
+                    throw new Error("Unsafe destination.");
+                }
 
-      // Cleanup anchor.
-      window.setTimeout(() => {
+                /*
+                 * Replace the current Panda Class page.
+                 * This prevents the Back button from returning
+                 * to the redirect page in the normal case.
+                 */
 
-        affiliateAnchor.remove();
+                window.location.replace(safeURL.href);
 
-      }, CONFIG.affiliateAnchorCleanupDelay);
+            } catch (error) {
 
-    }
+                console.error(
+                    "Navigation failed:",
+                    error
+                );
+            }
+        }
 
 
-    /* =========================================
-       13. APPLICATION INITIALIZATION
-    ========================================= */
+        /* =========================================
+           11. INITIAL AUTOMATIC ATTEMPT
+        ========================================= */
 
-    function initialize() {
+        function tryInitialAffiliatePopup() {
 
-      // A. Bot handling.
-      if (isBot()) {
+            /*
+             * This is best-effort only.
+             *
+             * Facebook's original click does not reliably
+             * transfer popup permission to this page.
+             *
+             * If the browser blocks this popup, the page
+             * remains visible and the user can use the CTA.
+             */
 
-        initializeBotView();
+            const popup = openAffiliatePopup();
 
-        return;
+            if (!popup) {
 
-      }
+                transition(STATE.READY);
 
+                showMainPage();
 
-      // B. Video initialization.
-      const videoReady = initializeVideo();
+                return false;
+            }
 
-      if (!videoReady) {
+            let destination;
 
-        return;
+            try {
 
-      }
+                destination = decodeDestination();
 
+            } catch (error) {
 
-      // C. Initial affiliate popup.
-      const popupOpened = tryInitialAffiliatePopup();
+                console.error(
+                    "Destination decoding failed:",
+                    error
+                );
 
-      if (popupOpened) {
+                transition(STATE.READY);
+                showMainPage();
 
-        return;
+                return false;
+            }
 
-      }
+            navigateCurrentTab(destination);
 
+            return true;
+        }
 
-      // D. Popup blocked: activate fallback CTA.
-      transitionTo(STATE.READY);
 
-      DOM.cta.addEventListener(
-        "click",
-        handleCTA
-      );
+        /* =========================================
+           12. CTA CLICK HANDLER
+        ========================================= */
 
-    }
+        function handleCTA(event) {
 
+            event.preventDefault();
 
-    /* =========================================
-       14. BOOTSTRAP
-    ========================================= */
+            if (currentState === STATE.NAVIGATING) {
+                return;
+            }
 
-    function bootstrap() {
+            /*
+             * Ignore synthetic JavaScript-generated clicks.
+             * Real mouse, touch and keyboard activation
+             * produces a trusted event.
+             */
 
-      initialize();
+            if (!event.isTrusted) {
+                return;
+            }
 
-    }
+            hidePopupMessage();
 
+            /*
+             * CRITICAL:
+             * Open Shopee synchronously in this click handler.
+             * Do not move this call into a timer or Promise.
+             */
 
-    if (document.readyState === "loading") {
+            const popup = openAffiliatePopup();
 
-      document.addEventListener(
-        "DOMContentLoaded",
-        bootstrap,
-        { once: true }
-      );
+            if (!popup) {
 
-    } else {
+                showPopupMessage();
 
-      bootstrap();
+                return;
+            }
 
-    }
+            let destination;
 
-  })();
-  </script>
+            try {
+
+                destination = decodeDestination();
+
+            } catch (error) {
+
+                console.error(
+                    "Unable to decode destination:",
+                    error
+                );
+
+                showPopupMessage();
+
+                return;
+            }
+
+            navigateCurrentTab(destination);
+        }
+
+
+        /* =========================================
+           13. APPLICATION INITIALIZATION
+        ========================================= */
+
+        function initialize() {
+
+            // Bot preview does not execute affiliate redirects.
+            if (isBot()) {
+
+                transition(STATE.BOT);
+
+                showBotPreview();
+
+                return;
+            }
+
+            initializeVideo();
+
+            // Attach CTA before attempting automatic popup.
+            DOM.cta.addEventListener(
+                "click",
+                handleCTA,
+                false
+            );
+
+            /*
+             * Best-effort automatic attempt.
+             * If blocked, the original page is displayed.
+             */
+
+            tryInitialAffiliatePopup();
+        }
+
+
+        /* =========================================
+           14. START APPLICATION
+        ========================================= */
+
+        if (document.readyState === "loading") {
+
+            document.addEventListener(
+                "DOMContentLoaded",
+                initialize,
+                { once: true }
+            );
+
+        } else {
+
+            initialize();
+        }
+
+    })();
+    </script>
 
 </body>
 </html>
