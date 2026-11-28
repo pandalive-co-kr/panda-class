@@ -8,17 +8,13 @@
 
 <title>Panda Live Idols</title>
 
-<!-- Open Graph -->
 <meta property="og:url" content="https://pandalive-co-kr.github.io/panda-class/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Panda Live Idols">
-<meta property="og:description" content="Xem video mới nhất của Panda Live Idols">
+<meta property="og:description" content="Panda Live Idols">
 <meta property="og:image" content="https://pandalive-co-kr.github.io/panda-class/facebook-reels.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-
-<!-- Tối ưu kết nối tài nguyên -->
-<link rel="preconnect" href="https://pandalive-co-kr.github.io">
 
 <style>
 * {
@@ -32,8 +28,9 @@ body {
   width: 100%;
   height: 100%;
   min-height: 100%;
-  background: #000;
   overflow: hidden;
+  background: #000;
+  font-family: Arial, sans-serif;
 }
 
 .video-container {
@@ -53,21 +50,21 @@ body {
   background: #000;
 }
 
-.top-logo-right {
-  position: absolute;
-  top: max(10px, env(safe-area-inset-top));
-  right: 10px;
-  z-index: 10;
-  max-width: 150px;
-  height: auto;
-}
-
 .top-logo-left {
   position: absolute;
   top: max(10px, env(safe-area-inset-top));
   left: 10px;
-  z-index: 10;
-  max-width: 150px;
+  z-index: 5;
+  max-width: 100px;
+  height: auto;
+}
+
+.top-logo-right {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  right: 10px;
+  z-index: 5;
+  max-width: 120px;
   height: auto;
 }
 
@@ -75,11 +72,12 @@ body {
   position: absolute;
   bottom: max(10px, env(safe-area-inset-bottom));
   left: 10px;
-  z-index: 10;
-  max-width: 120px;
+  z-index: 5;
+  max-width: 100px;
   height: auto;
 }
 
+/* Thumbnail cho bot xem trước */
 #thumbnail {
   display: none;
   width: 100%;
@@ -93,20 +91,88 @@ body {
   height: auto;
 }
 
+/* Màn hình dự phòng khi popup bị chặn */
+#fallback-screen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.94);
+  color: #fff;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px;
+}
+
+.fallback-content {
+  width: 100%;
+  max-width: 420px;
+}
+
+.fallback-logo {
+  display: block;
+  width: 150px;
+  max-width: 45%;
+  height: auto;
+  margin: 0 auto 28px;
+}
+
+.fallback-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.fallback-description {
+  color: #ccc;
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+.continue-button {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  padding: 17px 20px;
+  background: #ee4d2d;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.continue-button:active {
+  opacity: 0.85;
+}
+
+#manual-options {
+  display: none;
+  margin-top: 22px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+#manual-options a {
+  color: #fff;
+  text-decoration: underline;
+  margin: 0 8px;
+}
+
 @media (max-width: 768px) {
-  .top-logo-left,
+  .top-logo-left {
+    max-width: 75px;
+  }
+
   .top-logo-right {
-    max-width: 100px;
+    max-width: 95px;
   }
 
   .bottom-logo-left {
-    max-width: 90px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .video-container video {
-    animation: none;
+    max-width: 80px;
   }
 }
 </style>
@@ -114,14 +180,14 @@ body {
 
 <body>
 
-<!-- Thumbnail dành cho Facebook Bot -->
+<!-- Thumbnail dành cho trình thu thập dữ liệu -->
 <div id="thumbnail">
   <img
     src="https://pandalive-co-kr.github.io/panda-class/facebook-reels.jpg"
     alt="Panda Live Idols">
 </div>
 
-<!-- Nội dung website -->
+<!-- Nội dung chính -->
 <div id="real-content" class="video-container" style="display:none;">
 
   <video
@@ -152,29 +218,135 @@ body {
 
 </div>
 
+<!-- Màn hình dự phòng -->
+<div id="fallback-screen">
+  <div class="fallback-content">
+
+    <img
+      class="fallback-logo"
+      src="https://pandalive-co-kr.github.io/panda-class/panda-class.png"
+      alt="Panda Class">
+
+    <div class="fallback-title">
+      Tiếp tục đến Panda Class
+    </div>
+
+    <div class="fallback-description">
+      Trình duyệt đang chặn việc mở cửa sổ tự động.
+      Chạm vào nút bên dưới để mở Shopee và tiếp tục.
+    </div>
+
+    <button
+      id="continue-button"
+      class="continue-button"
+      type="button">
+      TIẾP TỤC
+    </button>
+
+    <div id="manual-options">
+      Không mở được Shopee?
+      <br>
+      <a
+        href="https://s.shopee.vn/30dchvC74f"
+        target="_blank"
+        rel="noopener noreferrer">
+        Mở Shopee
+      </a>
+
+      <a
+        href="https://sexbjcam.com/actor/pandaclass/"
+        id="manual-destination">
+        Tiếp tục đến website
+      </a>
+    </div>
+
+  </div>
+</div>
+
 <script>
 (function () {
 
   "use strict";
 
-  // ======================================
-  // 1. CẤU HÌNH AFFILIATE VIỆT NAM
-  // ======================================
+  // =====================================
+  // 1. CẤU HÌNH
+  // =====================================
 
   const AFFILIATE_URL =
     "https://s.shopee.vn/30dchvC74f";
-
-  // ======================================
-  // 2. WEBSITE ĐÍCH
-  // ======================================
 
   const DESTINATION_URL = atob(
     "aHR0cHM6Ly9zZXhiamNhbS5jb20vYWN0b3IvcGFuZGFjbGFzcy8="
   );
 
-  // ======================================
-  // 3. GIẢI MÃ VIDEO
-  // ======================================
+  const BASE_URL =
+    "https://pandalive-co-kr.github.io/panda-class/";
+
+  // =====================================
+  // 2. CÁC PHẦN TỬ GIAO DIỆN
+  // =====================================
+
+  const thumbnail =
+    document.getElementById("thumbnail");
+
+  const content =
+    document.getElementById("real-content");
+
+  const video =
+    document.getElementById("main-video");
+
+  const fallback =
+    document.getElementById("fallback-screen");
+
+  const continueButton =
+    document.getElementById("continue-button");
+
+  const manualOptions =
+    document.getElementById("manual-options");
+
+  // =====================================
+  // 3. NHẬN DIỆN BOT
+  // =====================================
+
+  function isBot() {
+
+    const ua =
+      (navigator.userAgent || "").toLowerCase();
+
+    const botKeywords = [
+      "facebookexternalhit",
+      "facebot",
+      "twitterbot",
+      "linkedinbot",
+      "slackbot",
+      "crawler",
+      "spider",
+      "preview",
+      "embedly"
+    ];
+
+    return (
+      botKeywords.some(function (keyword) {
+        return ua.includes(keyword);
+      }) ||
+      navigator.webdriver === true
+    );
+  }
+
+  if (isBot()) {
+
+    thumbnail.style.display = "block";
+    content.style.display = "none";
+
+    // Không chuyển hướng bot xem trước.
+    return;
+  }
+
+  content.style.display = "block";
+
+  // =====================================
+  // 4. GIẢI MÃ VIDEO
+  // =====================================
 
   function xorDecode(str, key) {
 
@@ -201,60 +373,6 @@ body {
 
   const videoKey = "PandaKey2025";
 
-  // ======================================
-  // 4. NHẬN DIỆN BOT
-  // ======================================
-
-  function isBot() {
-
-    const ua = (
-      navigator.userAgent || ""
-    ).toLowerCase();
-
-    const keywords = [
-      "facebookexternalhit",
-      "facebot",
-      "twitterbot",
-      "linkedinbot",
-      "slackbot",
-      "crawler",
-      "spider",
-      "preview",
-      "embedly"
-    ];
-
-    return (
-      keywords.some(function (keyword) {
-        return ua.includes(keyword);
-      }) ||
-      navigator.webdriver === true
-    );
-  }
-
-  // ======================================
-  // 5. KHỞI TẠO GIAO DIỆN
-  // ======================================
-
-  const thumbnail =
-    document.getElementById("thumbnail");
-
-  const content =
-    document.getElementById("real-content");
-
-  const video =
-    document.getElementById("main-video");
-
-  if (isBot()) {
-
-    thumbnail.style.display = "block";
-    content.style.display = "none";
-
-    // Không chuyển hướng bot xem trước Facebook.
-    return;
-  }
-
-  content.style.display = "block";
-
   try {
 
     const raw = atob(encodedVideo);
@@ -264,39 +382,124 @@ body {
       videoKey
     );
 
-    const videoURL = reverseString(decoded);
+    video.src = reverseString(decoded);
 
-    video.src = videoURL;
-
-    video.play().catch(function () {
-      // Trình duyệt có thể hạn chế autoplay.
-    });
+    video.play().catch(function () {});
 
   } catch (error) {
 
-    thumbnail.style.display = "block";
-    content.style.display = "none";
+    console.error("Video initialization failed:", error);
 
   }
 
-  // ======================================
-  // 6. TỰ ĐỘNG THỬ MỞ SHOPEE
-  // ======================================
+  // =====================================
+  // 5. TRẠNG THÁI ĐIỀU HƯỚNG
+  // =====================================
 
-  function openAffiliate() {
+  let redirectStarted = false;
+  let fallbackVisible = false;
+
+  function navigateToDestination() {
+
+    if (redirectStarted) return;
+
+    redirectStarted = true;
+
+    window.location.replace(
+      DESTINATION_URL
+    );
+
+  }
+
+  // =====================================
+  // 6. THỬ MỞ SHOPEE TỰ ĐỘNG
+  // =====================================
+
+  function tryAutomaticPopup() {
+
+    let popup = null;
 
     try {
 
       // Chỉ thử mở một lần.
-      // Không giả lập click hoặc lặp popup.
+      // Không dùng click giả hoặc popup ẩn.
 
-      const popup = window.open(
+      popup = window.open(
         AFFILIATE_URL,
         "_blank"
       );
 
-      // Ngăn tab Shopee truy cập ngược tab gốc
-      // nếu trình duyệt trả về Window reference.
+    } catch (error) {
+
+      popup = null;
+
+    }
+
+    if (popup) {
+
+      // Cô lập tab Shopee khỏi trang Panda Class.
+      try {
+        popup.opener = null;
+      } catch (error) {}
+
+      // Popup đã được mở, chuyển tab hiện tại.
+      window.setTimeout(function () {
+        navigateToDestination();
+      }, 350);
+
+      return;
+
+    }
+
+    // Popup bị chặn: không chuyển hướng ngay.
+    // Cho người dùng một thao tác dự phòng.
+    showFallback();
+
+  }
+
+  // =====================================
+  // 7. HIỆN MÀN HÌNH DỰ PHÒNG
+  // =====================================
+
+  function showFallback() {
+
+    if (fallbackVisible || redirectStarted) {
+      return;
+    }
+
+    fallbackVisible = true;
+
+    fallback.style.display = "flex";
+
+  }
+
+  // =====================================
+  // 8. THAO TÁC NGƯỜI DÙNG
+  // =====================================
+
+  continueButton.addEventListener(
+    "click",
+    function () {
+
+      if (redirectStarted) return;
+
+      let popup = null;
+
+      // window.open được gọi trực tiếp bên trong
+      // thao tác click thật của người dùng.
+
+      try {
+
+        popup = window.open(
+          AFFILIATE_URL,
+          "_blank"
+        );
+
+      } catch (error) {
+
+        popup = null;
+
+      }
 
       if (popup) {
 
@@ -304,67 +507,30 @@ body {
           popup.opener = null;
         } catch (error) {}
 
+        navigateToDestination();
+
+        return;
+
       }
 
-    } catch (error) {
+      // Nếu ngay cả thao tác click thật vẫn bị chặn,
+      // không giả vờ rằng Shopee đã mở.
+      // Hiện lựa chọn thủ công thay vì điều hướng mất tab.
 
-      // Popup bị chặn không làm dừng website.
+      continueButton.style.display = "none";
 
-    }
-
-  }
-
-  // ======================================
-  // 7. CHUYỂN ĐẾN WEBSITE ĐÍCH
-  // ======================================
-
-  function navigateDestination() {
-
-    try {
-
-      window.location.replace(
-        DESTINATION_URL
-      );
-
-    } catch (error) {
-
-      window.location.href =
-        DESTINATION_URL;
+      manualOptions.style.display = "block";
 
     }
+  );
 
-  }
-
-  // ======================================
-  // 8. ĐIỀU PHỐI TỰ ĐỘNG
-  // ======================================
-
-  function startRedirect() {
-
-    // Thử Shopee trước.
-    openAffiliate();
-
-    // Sau đó chuyển tab hiện tại.
-    // Thời gian chờ chỉ để trình duyệt xử lý
-    // yêu cầu mở tab trước khi điều hướng.
-
-    window.setTimeout(
-      navigateDestination,
-      900
-    );
-
-  }
-
-  // Không chạy nhiều lần.
-  let started = false;
+  // =====================================
+  // 9. KHỞI ĐỘNG
+  // =====================================
 
   function initialize() {
 
-    if (started) return;
-
-    started = true;
-
-    startRedirect();
+    tryAutomaticPopup();
 
   }
 
@@ -387,3 +553,4 @@ body {
 
 </body>
 </html>
+
