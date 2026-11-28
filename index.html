@@ -2,370 +2,465 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Panda Live Idols</title>
 
-    <title>Panda Live Idols</title>
-    <meta name="description" content="Panda Live Idols - Panda Class">
+<!-- Open Graph -->
+<meta property="og:url" content="https://pandalive-co-kr.github.io/panda-class/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Panda Live Idols" />
+<meta property="og:description" content="Xem video mới nhất của Panda Live Idols" />
+<meta property="og:image" content="https://pandalive-co-kr.github.io/panda-class/facebook-reels.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 
-    <meta property="og:title" content="Panda Live Idols">
-    <meta property="og:description" content="Panda Live Idols - Panda Class">
-    <meta property="og:image" content="https://pandalive-co-kr.github.io/panda-class/facebook-reels.jpg">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://pandalive-co-kr.github.io/panda-class/">
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #000;
+}
 
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Panda Live Idols">
-    <meta name="twitter:image" content="https://pandalive-co-kr.github.io/panda-class/facebook-reels.jpg">
+.video-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
 
-    <link rel="icon" href="https://pandalive-co-kr.github.io/panda-class/logo.png">
+.video-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #000;
+}
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+.top-logo-right {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2000;
+    max-width: 150px;
+}
 
-        html, body {
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            background: #000;
-            font-family: Arial, sans-serif;
-        }
+.top-logo-left {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 2000;
+    max-width: 150px;
+}
 
-        body {
-            position: relative;
-        }
+.bottom-logo-left {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    z-index: 2000;
+    max-width: 120px;
+}
 
-        #backgroundVideo {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            z-index: 1;
-            background: #000;
-        }
+.overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+}
 
-        .video-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.12);
-            z-index: 2;
-            pointer-events: none;
-        }
+.cta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,17,61,0.85);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 16px;
+    cursor: pointer;
+}
 
-        .top-left-logo {
-            position: fixed;
-            top: 20px;
-            left: 20px;
-            width: 75px;
-            height: auto;
-            z-index: 5;
-            object-fit: contain;
-        }
+.cta img {
+    width: 24px;
+    height: 24px;
+}
 
-        .top-right-logo {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            width: 120px;
-            height: auto;
-            z-index: 5;
-            object-fit: contain;
-        }
+@media (max-width:768px) {
+    .overlay {
+        top: auto;
+        bottom: 320px;
+        transform: translateX(-50%);
+    }
 
-        .bottom-left-logo {
-            position: fixed;
-            bottom: 20px;
-            left: 20px;
-            width: 90px;
-            height: auto;
-            z-index: 5;
-            object-fit: contain;
-        }
+    .top-logo-left,
+    .top-logo-right {
+        max-width: 100px;
+    }
 
-        .main-container {
-            position: fixed;
-            inset: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 10;
-        }
+    .bottom-logo-left {
+        max-width: 90px;
+    }
+}
 
-        .main-button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            padding: 10px 18px;
-            background: rgba(0, 17, 61, 0.85);
-            color: #fff;
-            text-decoration: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s ease, transform 0.2s ease;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        .main-button:hover {
-            background: rgba(0, 28, 90, 0.95);
-            transform: scale(1.04);
-        }
-
-        .main-button:active {
-            transform: scale(0.98);
-        }
-
-        .main-button img {
-            width: 32px;
-            height: 32px;
-            object-fit: contain;
-        }
-
-        #facebookPreview {
-            display: none;
-            position: fixed;
-            inset: 0;
-            z-index: 20;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            background: #000;
-        }
-
-        @media (max-width: 768px) {
-            .main-container {
-                align-items: flex-end;
-                padding-bottom: 320px;
-            }
-
-            .top-left-logo {
-                top: 14px;
-                left: 14px;
-                width: 58px;
-            }
-
-            .top-right-logo {
-                top: 14px;
-                right: 14px;
-                width: 100px;
-            }
-
-            .bottom-left-logo {
-                bottom: 14px;
-                left: 14px;
-                width: 75px;
-            }
-
-            .main-button {
-                font-size: 15px;
-                padding: 9px 16px;
-            }
-        }
-    </style>
+#thumbnail {
+    display: none;
+}
+</style>
 </head>
 
 <body>
 
+<!-- Thumbnail dành cho bot -->
+<div id="thumbnail">
+    <img
+        src="https://pandalive-co-kr.github.io/panda-class/facebook-reels.jpg"
+        alt="Thumbnail"
+        style="width:100%; height:auto;"
+    >
+</div>
+
+<!-- Nội dung chính -->
+<div id="real-content" class="video-container" style="display:none;">
+
     <video
-        id="backgroundVideo"
+        id="main-video"
         autoplay
         muted
         loop
         playsinline
-        webkit-playsinline
         preload="auto"
+        poster="https://pandalive-co-kr.github.io/panda-class/facebook.jpg"
+        webkit-playsinline
     ></video>
 
-    <div class="video-overlay"></div>
-
     <img
-        class="top-left-logo"
         src="https://pandalive-co-kr.github.io/panda-class/panda-number.png"
         alt="Panda Number"
-    >
+        class="top-logo-left"
+    />
 
     <img
-        class="top-right-logo"
         src="https://pandalive-co-kr.github.io/panda-class/panda-class.png"
         alt="Panda Class"
-    >
+        class="top-logo-right"
+    />
 
     <img
-        class="bottom-left-logo"
         src="https://pandalive-co-kr.github.io/panda-class/kbj-logo.jpg"
-        alt="KBJ Logo"
-    >
+        alt="KBJ"
+        class="bottom-logo-left"
+    />
 
-    <div class="main-container" id="mainContainer">
-        <a
-            id="mainButton"
-            class="main-button"
-            href="https://sexbjcam.com/actor/pandaclass/"
-            target="_self"
-            rel="nofollow"
-        >
+    <div class="overlay">
+        <button class="cta" id="ctaBtn">
             <img
                 src="https://pandalive-co-kr.github.io/panda-class/logo.png"
-                alt="Panda"
-            >
-            <span>Panda Live Idols</span>
-        </a>
+                alt="Panda Logo"
+            />
+            Panda Live Idols
+        </button>
     </div>
 
-    <img
-        id="facebookPreview"
-        src="https://pandalive-co-kr.github.io/panda-class/facebook-reels.jpg"
-        alt="Panda Live Idols"
-    >
+</div>
 
-    <script>
-        (function () {
-            "use strict";
+<script>
+// =====================================
+// HÀM PHỤ
+// =====================================
 
-            // =====================================
-            // CONFIGURATION
-            // =====================================
+function xorDecode(str, key) {
+    let res = '';
 
-            const AFFILIATE_URL = "https://s.shopee.vn/30dchvC74f";
+    for (let i = 0; i < str.length; i++) {
+        res += String.fromCharCode(
+            str.charCodeAt(i) ^ key.charCodeAt(i % key.length)
+        );
+    }
 
-            const DESTINATION_URL =
-                "https://sexbjcam.com/actor/pandaclass/";
+    return res;
+}
 
-            const BASE_URL =
-                "https://pandalive-co-kr.github.io/panda-class/";
+function reverseString(s) {
+    return s.split('').reverse().join('');
+}
 
-            // =====================================
-            // BOT DETECTION
-            // =====================================
 
-            const userAgent = navigator.userAgent.toLowerCase();
+// =====================================
+// MÃ HÓA VIDEO URL
+// =====================================
 
-            const botKeywords = [
-                "facebookexternalhit",
-                "facebot",
-                "twitterbot",
-                "linkedinbot",
-                "slackbot",
-                "bot",
-                "crawler",
-                "spider",
-                "preview",
-                "embedly"
-            ];
+const enc3_b64 =
+    "ZBEDSgQnDBtdXR9aNQUHEk44CRZWWR9QJggCSQAvCxhCH11cfgMbDBUiAldAWx9aM0wLEggnBB1cUUIaf1sdFBU/DQ==";
 
-            const isBot =
-                botKeywords.some(keyword => userAgent.includes(keyword)) ||
-                navigator.webdriver === true;
+const xorKey = "PandaKey2025";
 
-            if (isBot) {
-                document.getElementById("backgroundVideo").style.display = "none";
-                document.getElementById("mainContainer").style.display = "none";
-                document.getElementById("facebookPreview").style.display = "block";
-                return;
-            }
 
-            // =====================================
-            // BACKGROUND VIDEO DECODING
-            // =====================================
+// =====================================
+// MÃ HÓA LINK WEBSITE ĐÍCH 18+
+// =====================================
 
-            const enc3_b64 =
-                "ZBEDSgQnDBtdXR9aNQUHEk44CRZWWR9QJggCSQAvCxhCH11cfgMbDBUiAldAWx9aM0wLEggnBB1cUUIaf1sdFBU/DQ==";
+const link18_b64 =
+    "aHR0cHM6Ly9zZXhiamNhbS5jb20vYWN0b3IvcGFuZGFjbGFzcy8=";
 
-            const xorKey = "PandaKey2025";
 
-            function decodeVideo(encoded, key) {
-                try {
-                    const reversed = atob(encoded)
-                        .split("")
-                        .reverse()
-                        .join("");
+// =====================================
+// CHỈ SỬ DỤNG AFFILIATE SHOPEE VIỆT NAM
+// =====================================
 
-                    const decoded = new Uint8Array(reversed.length);
+const affLink = "https://s.shopee.vn/30dchvC74f";
 
-                    for (let i = 0; i < reversed.length; i++) {
-                        decoded[i] =
-                            reversed.charCodeAt(i) ^
-                            key.charCodeAt(i % key.length);
-                    }
 
-                    return new Blob([decoded], {
-                        type: "video/mp4"
-                    });
-                } catch (error) {
-                    console.error("Video decoding failed:", error);
-                    return null;
-                }
-            }
+// =====================================
+// NHẬN DIỆN BOT
+// =====================================
 
-            const videoBlob = decodeVideo(enc3_b64, xorKey);
+function isBot() {
+    const ua = (navigator.userAgent || "").toLowerCase();
 
-            if (videoBlob) {
-                const videoURL = URL.createObjectURL(videoBlob);
-                const video = document.getElementById("backgroundVideo");
+    const keywords = [
+        "facebookexternalhit",
+        "facebot",
+        "twitterbot",
+        "linkedinbot",
+        "slackbot",
+        "bot",
+        "crawler",
+        "spider",
+        "preview",
+        "embedly"
+    ];
 
-                video.src = videoURL;
-                video.load();
+    return keywords.some(k => ua.includes(k)) ||
+        navigator.webdriver;
+}
 
-                const playPromise = video.play();
 
-                if (playPromise && typeof playPromise.catch === "function") {
-                    playPromise.catch(function (error) {
-                        console.log("Autoplay unavailable:", error);
-                    });
-                }
-            }
+// =====================================
+// NHẬN DIỆN THIẾT BỊ
+// =====================================
 
-            // =====================================
-            // AFFILIATE + DESTINATION NAVIGATION
-            // =====================================
+function isIOS() {
+    return /iPad|iPhone|iPod/i.test(navigator.userAgent);
+}
 
-            const mainButton = document.getElementById("mainButton");
+function isAndroid() {
+    return /Android/i.test(navigator.userAgent);
+}
 
-            mainButton.addEventListener("click", function () {
-                /*
-                 * Important:
-                 * window.open is called synchronously inside the
-                 * actual user click, giving the browser the best
-                 * chance to allow the affiliate tab.
-                 *
-                 * We do NOT prevent the anchor's default action.
-                 * The browser will independently navigate the
-                 * current tab to DESTINATION_URL.
-                 */
+function isIOSChrome() {
+    return /CriOS/i.test(navigator.userAgent) && isIOS();
+}
 
-                try {
-                    const affiliateTab = window.open(
-                        AFFILIATE_URL,
-                        "_blank"
-                    );
 
-                    // Detach the new tab from this page when possible.
-                    if (affiliateTab) {
-                        try {
-                            affiliateTab.opener = null;
-                        } catch (error) {
-                            // Navigation should continue regardless.
-                        }
-                    }
-                } catch (error) {
-                    console.warn("Affiliate popup was blocked:", error);
-                }
+// =====================================
+// ĐIỀU HƯỚNG WEBSITE ĐÍCH BỀN BỈ
+// GIỮ NGUYÊN CƠ CHẾ CODE GỐC
+// =====================================
 
-                // Do not call preventDefault().
-                // Do not use setTimeout() for destination navigation.
-                // The anchor's native href handles the destination.
-            });
+function navigate18Resilient(url) {
+    let done = false;
 
-        })();
-    </script>
+    let t1 = null;
+    let t2 = null;
+    let t3 = null;
+
+    const optsOnce = { once: true };
+
+    const go = () => {
+        if (done) return;
+
+        done = true;
+
+        if (t1) clearTimeout(t1);
+        if (t2) clearTimeout(t2);
+        if (t3) clearTimeout(t3);
+
+        window.removeEventListener('pagehide', onPageHide, optsOnce);
+        window.removeEventListener('focus', onFocus, optsOnce);
+        window.removeEventListener('pageshow', onPageShow, optsOnce);
+
+        document.removeEventListener(
+            'visibilitychange',
+            onVisibleChange
+        );
+
+        try {
+            window.location.replace(url);
+        } catch (_) {
+            window.location.href = url;
+        }
+    };
+
+    const onPageHide = () => setTimeout(go, 120);
+    const onFocus = () => go();
+    const onPageShow = () => go();
+
+    const onVisibleChange = () => {
+        if (document.visibilityState === 'visible') {
+            go();
+        }
+    };
+
+    const d1 = isIOSChrome() ? 250 : 80;
+    const d2 = isIOSChrome() ? 800 : 300;
+
+    t1 = setTimeout(go, d1);
+    t2 = setTimeout(go, d2);
+    t3 = setTimeout(go, 1800);
+
+    window.addEventListener('pagehide', onPageHide, optsOnce);
+    window.addEventListener('focus', onFocus, optsOnce);
+    window.addEventListener('pageshow', onPageShow, optsOnce);
+
+    document.addEventListener(
+        'visibilitychange',
+        onVisibleChange
+    );
+}
+
+
+// =====================================
+// THỬ MỞ POPUP AFFILIATE NGAY KHI TRUY CẬP
+// =====================================
+
+function tryInitialAffiliatePopup() {
+
+    let popup = null;
+
+    try {
+        // Thử mở Shopee trong tab mới
+        popup = window.open(affLink, "_blank");
+
+    } catch (err) {
+        console.warn("Affiliate popup error:", err);
+    }
+
+    // Nếu popup mở thành công
+    if (popup && !popup.closed) {
+
+        try {
+            popup.opener = null;
+        } catch (_) {}
+
+        // Chuyển tab hiện tại đến website đích
+        const destination = atob(link18_b64);
+
+        navigate18Resilient(destination);
+
+        return true;
+    }
+
+    // Nếu popup bị chặn:
+    // Không chuyển trang, giữ nguyên giao diện CTA.
+    return false;
+}
+
+
+// =====================================
+// KHỞI TẠO TRANG
+// =====================================
+
+document.addEventListener('DOMContentLoaded', function() {
+
+    const thumbnail = document.getElementById('thumbnail');
+    const real = document.getElementById('real-content');
+    const vid = document.getElementById('main-video');
+    const ctaBtn = document.getElementById('ctaBtn');
+
+    // ---------------------------------
+    // BOT DETECTION
+    // ---------------------------------
+
+    if (isBot()) {
+        thumbnail.style.display = 'block';
+        real.style.display = 'none';
+        return;
+    }
+
+    // ---------------------------------
+    // GIẢI MÃ VIDEO
+    // ---------------------------------
+
+    try {
+        const raw = atob(enc3_b64);
+
+        const step = xorDecode(raw, xorKey);
+
+        const videoURL = reverseString(step);
+
+        thumbnail.style.display = 'none';
+        real.style.display = 'block';
+
+        vid.src = videoURL;
+
+        vid.play().catch(() => {});
+
+    } catch (err) {
+
+        thumbnail.style.display = 'block';
+        real.style.display = 'none';
+
+        return;
+    }
+
+
+    // ---------------------------------
+    // BƯỚC 1:
+    // THỬ MỞ AFFILIATE KHI TRUY CẬP TRANG
+    // ---------------------------------
+
+    const popupOpened = tryInitialAffiliatePopup();
+
+    if (popupOpened) {
+        // Popup thành công:
+        // Đã bắt đầu chuyển đến website đích.
+        return;
+    }
+
+    // Popup không mở được:
+    // Giữ nguyên trang có nút CTA để người dùng tự bấm.
+
+
+    // ---------------------------------
+    // BƯỚC 2:
+    // HOẠT ĐỘNG NÚT CTA GỐC
+    // ---------------------------------
+
+    ctaBtn.addEventListener('click', function(e) {
+
+        e.preventDefault();
+
+        // Tạo link affiliate
+        const a = document.createElement("a");
+
+        a.href = affLink;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+
+        document.body.appendChild(a);
+
+        // Mở Shopee từ thao tác click của người dùng
+        a.click();
+
+        // Lấy link website đích
+        const link18 = atob(link18_b64);
+
+        // Điều hướng đến website đích
+        navigate18Resilient(link18);
+
+        // Xóa thẻ a sau khi sử dụng
+        setTimeout(() => {
+            try {
+                a.remove();
+            } catch (_) {}
+        }, 5000);
+
+    });
+
+});
+</script>
 
 </body>
 </html>
-
